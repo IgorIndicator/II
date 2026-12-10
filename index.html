@@ -1,133 +1,153 @@
-<!DOCTYPE html>
+<! DOCTYPE html>
 <html lang="ru">
-<head>
+<голова>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Игорь Индикатор — киберспорт</title>
 <meta content="Личный сайт киберспортсмена Игоря Индикатора (Игорь Башлыков, 39 лет, Москва) в стиле киберпанк. Неоновая анимация, цифровой дождь, глитч-заголовок. Информация открывается в отдельных окнах-фреймах по центру экрана: об игроке, статистика, игры, контакты.">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07040f;--panel:#0d0820;--ink:#d8f6ff;--dim:#8a86b0;--c1:#00f0ff;--c2:#ff2bd6;--c3:#f8ee00;
---f1:'Orbitron','Segoe UI',Arial,sans-serif;--f2:'Share Tech Mono',Consolas,monospace;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07040f;--panel:#0d0820;--ink:#d8f6ff;--dim:#8a86b0}}
-:root[data-theme="dark"]{--bg:#07040f;--panel:#0d0820;--ink:#d8f6ff;--dim:#8a86b0}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*{box-sizing:border-box}
-body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f2);overflow:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.grid{position:fixed;left:-50%;right:-50%;bottom:0;height:45%;z-index:0;
-background:linear-gradient(var(--c2) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,var(--c2) 1px,transparent 1px) 0 0/60px 100%;
-opacity:.28;transform:perspective(300px) rotateX(62deg);transform-origin:bottom;animation:gm 1.6s linear infinite}
+<ссылка href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<Стиль>
+:root{--bg:#07040f;--панель:#0d0820; --ink:#d8f6ff; --dim:#8a86b0; --c1:#00f0ff; --c2:#ff2bd6; --c3:#f8ee00;
+--f1: 'Orbitron', 'Segoe UI', Arial,sans-serif; --f2:'Share Tech Mono', Consolas,monospace;
+размер коробки: рамка-бокс; padding-top:env (безопасная зона-вставка-верх, 0px); паддинг-дно:env(безопасная зона-вставка-дно, 0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07040f;--панель:#0d0820; --ink:#d8f6ff; --dim:#8a86b0}}
+:root[data-theme="dark"]{--bg:#07040f;--панель:#0d0820; --ink:#d8f6ff; --dim:#8a86b0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);высота: 100%}
+*{размер коробки:border-box}
+body{margin:0;высота: 100%; Предыстория: VAR(--BG); цвет: var(--чернила); семейство шрифтов: var(--f2); overflow:hidden}
+canvas{position:fixed;вставка: 0; ширина: 100%; высота: 100%; Z-индекс:0}
+.grid{position:fixed;лево:-50%; справа: -50%; нижняя: 0; высота: 45%; Z-индекс:0;
+фон: линейный градиент (var(--c2) 1px, прозрачный 1px) 0 0/100% 40px, линейный градиент (90°, var(--c2) 1px, прозрачный 1px) 0 0/60px 100%;
+Непрозрачность:. 28; преобразование: перспектива(300px) вращениеX(62°); transform-origin:bottom; анимация: GM 1.6s линейный бесконечный}
 @keyframes gm{to{background-position:0 40px,0 0}}
-.scan{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 3px);animation:fl 5s infinite}
-.scan::after{content:"";position:absolute;left:0;right:0;height:90px;background:linear-gradient(transparent,rgba(0,240,255,.09),transparent);animation:sw 4s linear infinite}
+.scan{position:fixed;вставка: 0; Z-индекс:5; указатели-события:нет; background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 3px); анимация: FL 5s бесконечно}
+.scan::after{content:"";позиция:абсолютная; лево:0; правильно:0; высота: 90 пикселей; Фон: линейный градиент (прозрачный,RGBA(0,240,255,.09), прозрачной); анимация: SW 4s линейная бесконечная}
 @keyframes sw{from{top:-90px}to{top:100%}}
 @keyframes fl{0%,92%,100%{opacity:1}93%{opacity:.7}95%{opacity:1}97%{opacity:.8}}
-main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
-.tag{color:var(--c3);letter-spacing:.3em;font-size:13px;animation:bl 1s steps(2) infinite}
+main{position:relative;Z-индекс:2; высота: 100%; дисплей: гибкость; направление гибкости: колонка; выравнивание-элементы:центр; justify-content:center; text-align:center; Наполнение: 16 пикселей}
+.tag{color:var(--c3);Интервал между буквами:. 3em; размер шрифта: 13px; анимация: BL 1s шаг(2) бесконечно}
 @keyframes bl{50%{opacity:.35}}
-h1{font-family:var(--f1);font-weight:800;font-size:clamp(34px,9vw,96px);line-height:1;margin:14px 0;position:relative;color:var(--ink);
-text-shadow:0 0 12px var(--c1),0 0 40px var(--c1);animation:glow 3s ease-in-out infinite alternate}
-h1::before,h1::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;overflow:hidden}
-h1::before{color:var(--c2);text-shadow:none;animation:g1 2.4s infinite steps(1)}
-h1::after{color:var(--c1);text-shadow:none;animation:g2 3.1s infinite steps(1)}
-@keyframes g1{0%,88%,100%{transform:none;clip-path:inset(0 0 100% 0)}90%{transform:translate(-6px,2px);clip-path:inset(10% 0 55% 0)}94%{transform:translate(5px,-2px);clip-path:inset(60% 0 8% 0)}}
-@keyframes g2{0%,80%,100%{transform:none;clip-path:inset(0 0 100% 0)}83%{transform:translate(6px,-1px);clip-path:inset(40% 0 30% 0)}87%{transform:translate(-5px,2px);clip-path:inset(5% 0 75% 0)}}
+h1{семейство шрифтов:var(--f1);толщина шрифта: 800; размер шрифта: зажим(34px,9vw,96px); высота линии: 1; поля: 14px 0; позиция:относительная; цвет: var(--чернила);
+text-shadow:0 0 12px var(--c1), 0 0 40px var(--c1); анимация:свет 3s плавный вход-выход бесконечный альтернативный}
+h1::до,h1::после{content:attr(data-t);позиция:абсолютная; лево:0; правильно:0; топ:0; overflow:hidden}
+h1::before{color:var(--c2);text-shadow:none; анимация: g1 2.4s бесконечные шаги(1)}
+h1::after{color:var(--c1);text-shadow:none; Animation:g2 3.1s бесконечные шаги(1)}
+@keyframes g1{0%,88%,100%{transform:none;путь клипа:вставки(0 0 100% 0)}90%{transform:translate(-6px,2px);Путь-клип:вставка(10% 0 55% 0)}94%{Трансформация:Translate(5px,-2px);контур клипа:вставка (60% 0 8% 0)}}
+@keyframes g2{0%,80%,100%{transform:none;пути клипа:вставка(0 0 100% 0)}83%{transform:translate(6px,-1px);путь:вставка(40% 0 30% 0)}87%{трансформация:перевод(-5px,2px);контур клипа: вставка (5% 0 75% 0)}}
 @keyframes glow{from{filter:brightness(.9)}to{filter:brightness(1.25)}}
-.sub{font-size:clamp(13px,2.4vw,18px);color:var(--dim);min-height:1.4em}
-.sub b{color:var(--c1);font-weight:400}
-.cur{display:inline-block;width:9px;height:1em;background:var(--c1);vertical-align:-2px;animation:bl .7s steps(2) infinite}
-nav{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
-.btn{font-family:var(--f1);font-size:14px;letter-spacing:.14em;color:var(--c1);background:rgba(0,240,255,.05);border:1px solid var(--c1);padding:14px 22px;cursor:pointer;position:relative;
-clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:.2s;animation:pu 2.6s ease-in-out infinite}
-.btn:nth-child(2){animation-delay:.3s;color:var(--c2);border-color:var(--c2);background:rgba(255,43,214,.05)}
-.btn:nth-child(3){animation-delay:.6s;color:var(--c3);border-color:var(--c3);background:rgba(248,238,0,.05)}
+.sub{font-size:clamp(13px,2.4vw,18px);цвет: var(--тусклый); Минимальная высота: 1,4 эм}
+.sub b{color:var(--c1);Толщина шрифта: 400}
+.cur{display:inline-block;ширина: 9 пикселей; высота: 1 эм; Предыстория: VAR(--C1); вертикальное выравнивание:-2px; Анимация: BL . 7s шаг(2) бесконечно}
+nav{display:flex;flex-wrap: wrap; Разрыв: 14 пикселей; justify-content:center; margin-top: 34px}
+.btn{семейство шрифтов:var(--f1);размер шрифта: 14px; Интервал между буквами:. 14 эм; цвет: var(--c1); Предыстория: RGBA(0,240,255,.05); граница: 1 пиксель твердый var(--c1); наполнение: 14px 22px; курсор:p оинтер; позиция:относительная;
+путь клипа: полигон (12px 0,100% 0,100% калькулятор (100% - 12px), калькулирование (100% - 12px) 100%, 0 100%, 0 12px); переход:. 2 шиллинга; анимация:p u 2.6s полегчённый вход-выход бесконечно}
+.btn:nth-child(2){animation-delay:.3 шиллинга; цвет: var(--c2); цвет границы: var(--c2); Предыстория: RGBA(255,43,214,.05)}
+.btn:nth-child(3){animation-delay:.6s; цвет: var(--c3); цвет границы: var(--c3); Предыстория: RGBA(248,238,0,.05)}
 .btn:nth-child(4){animation-delay:.9s}
-.btn:hover,.btn:focus-visible{background:currentColor;outline:none;transform:translateY(-3px) skewX(-6deg)}
-.btn:hover span,.btn:focus-visible span{color:#07040f}
+.btn:hover,.btn:focus-visible{background:currentColor;План: отсутствует; transform:translateY(-3px) skewX(-6°)}
+.btn:промах, .btn:фокус-видимый промежуток{цвет:#07040f}
 @keyframes pu{50%{box-shadow:0 0 22px currentColor}}
-.ticker{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 0px);z-index:3;background:rgba(7,4,15,.85);border-top:1px solid var(--c2);overflow:hidden;white-space:nowrap;font-size:13px;color:var(--c2);padding:6px 0}
-.ticker div{display:inline-block;animation:tk 28s linear infinite;padding-left:100%}
+.ticker{позиция:фиксировано;лево:0; правильно:0; нижняя: калькулятор (env(безопасная зона вставки-дно, 0px) + 0px); индекс z:3; Предыстория: RGBA(7,4,15,.85); верхняя рамка: 1 пиксель сплошного var(--c2); overflow:hidden; пробелы: без обёртки; размер шрифта: 13px; цвет: var(--c2); Наполнение: 6 пикселей 0}
+.ticker div{display:inline-block;анимация: TK 28s линейный бесконечный; Заправка влево:100%}
 @keyframes tk{to{transform:translateX(-100%)}}
-.veil{position:fixed;inset:0;z-index:10;background:rgba(3,1,10,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:14px}
-.veil.on{display:flex;animation:vin .25s}
+.veil{position:fixed;вставка: 0; Z-индекс: 10; Предыстория: RGBA(3,1,10,.72); фильтр фона: размытие (3px); display:none; выравнивание-элементы:центр; justify-content:center; Наполнение: 14 пикселей}
+.veil.on{display:flex;animation:vin . 25-е}
 @keyframes vin{from{opacity:0}}
-.frame{width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--c1);box-shadow:0 0 30px rgba(0,240,255,.35),inset 0 0 40px rgba(255,43,214,.08);animation:open .55s steps(14) both}
-@keyframes open{0%{transform:scaleY(.01) scaleX(1.4);filter:hue-rotate(90deg);opacity:0}40%{transform:scaleY(1) scaleX(.9);opacity:1}60%{transform:translateX(8px)}80%{transform:translateX(-5px)}100%{transform:none;filter:none}}
-.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#07040f;font-family:var(--f1);font-size:12px;letter-spacing:.12em}
-.bar i{width:10px;height:10px;border-radius:50%;background:#07040f;opacity:.7}
+.frame{width:min(720px,100%);максимальная высота: 88VH; дисплей: гибкость; направление гибкости: колонка; background:var(--панель); граница: 1 пиксель твердый var(--c1); Box-Shadow:0 0 30px RGBA(0,240,255,.35), вставка 0 0 40px RGBA (255,43,214,.08); animation:open . 55s шаги (14) оба}
+@keyframes open{0%{transform:scaleY(.01) масштаб X(1.4); фильтр: оттенок (90 градусов); opacity:0}40%{transform:scaleY(1) scaleX(.9); opacity:1}60%{transform:translateX(8px)}80%{transform:translateX(-5px)}100%{transform:none;filter:none}}
+.bar{display:flex;выравнивание-элементы:центр; Разрыв: 8 пикселей; наполнение: 8px 12px; предыстория: линейный градиент (90 градусов, вар(--c1), вар(--c2)); цвет: #07040f; семейство шрифтов: var(--f1); размер шрифта: 12px; Интервал между буквами:. 12 эм}
+.bar i{ширина:10px;высота: 10 пикселей; радиус границы: 50%; Предыстория: #07040f; Непрозрачность:. 7}
 .bar span{flex:1}
-.x{all:unset;cursor:pointer;font-family:var(--f1);padding:2px 8px;background:#07040f;color:var(--c1)}
-.x:hover{background:var(--c3);color:#07040f}
-.body{padding:22px;overflow:auto;line-height:1.6;font-size:15px}
-.body h2{font-family:var(--f1);color:var(--c1);margin:0 0 12px;font-size:22px;text-shadow:0 0 10px var(--c1)}
+.x{all:unset;курсор:p оинтер; семейство шрифтов: var(--f1); наполнение: 2px 8px; Предыстория: #07040f; цвет: var(--c1)}
+.x:hover{background:var(--c3);цвет:#07040f}
+.body{padding:22px;переполнение: авто; высота линии: 1,6; Размер шрифта: 15 пикселей}
+.body h2{семейство шрифтов:var(--f1);цвет: var(--c1); маржа: 0 0 12px; размер шрифта: 22 пикселя; text-shadow:0 0 10px var(--c1)}
 .body p{margin:0 0 12px}
 .k{color:var(--c3)}
-.row{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
-.stat{flex:1 1 120px;border:1px solid var(--c2);padding:12px;text-align:center;animation:pu 3s infinite;color:var(--c2)}
-.stat b{display:block;font-family:var(--f1);font-size:30px;color:var(--ink)}
+.row{display:flex;Разрыв: 14 пикселей; flex-wrap: wrap; Маржа: 14 пикселей 0}
+.stat{flex:1 1 120px;Граница: 1 пиксель твердого Var(--C2); наполнение: 12px; text-align:center; анимация:p u 3s бесконечная; цвет: var(--c2)}
+.stat b{display:block;семейство шрифтов: var(--f1); размер шрифта: 30 пикселей; цвет: var(--чернила)}
 .meter{margin:10px 0}
-.meter div{display:flex;justify-content:space-between;font-size:13px}
-.meter u{display:block;height:8px;background:#1b1238;margin-top:4px;text-decoration:none;position:relative;overflow:hidden}
-.meter u::before{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));animation:fill 1.4s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.meter div{display:flex;justify-content:space-between; размер шрифта: 13px}
+.meter u{display:block;высота: 8 пикселей; Предыстория: #1b1238; верхняя часть поля: 4 пикселя; текст-декорация:нет; позиция:относительная; overflow:hidden}
+.meter u::before{content:"";позиция:абсолютная; вставка: 0; ширина:0; предыстория: линейный градиент (90 градусов, вар(--c1), вар(--c2)); анимация: заполнение 1,4 секунды. 2 кубических безье(.2,. 8,. 2,1) нападающие}
 @keyframes fill{to{width:var(--v)}}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.games div{border:1px solid var(--c1);padding:14px;font-family:var(--f1);font-size:14px;position:relative;overflow:hidden;transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;text-align:center;letter-spacing:.06em;color:var(--c1);background:rgba(0,240,255,.04)}
-.games div:hover{background:rgba(0,240,255,.14);transform:scale(1.05) rotate(-1deg);box-shadow:0 0 18px var(--c1)}
-.games div .gn{display:block;text-transform:uppercase;font-weight:800;line-height:1.15}
-.games div small{display:block;font-family:var(--f2);color:var(--dim);margin-top:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.gdetail{display:flex;flex-direction:column;gap:14px}
-.gdetail .gimg{width:100%;height:240px;object-fit:cover;border:1px solid var(--c2);box-shadow:0 0 18px rgba(255,43,214,.4);display:block;background:#0a0618}
-.gdetail h3{font-family:var(--f1);color:var(--c3);margin:0;font-size:20px;text-shadow:0 0 8px var(--c3);text-transform:uppercase;letter-spacing:.08em;line-height:1.2}
-.gdetail .gmeta{font-family:var(--f2);color:var(--c2);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-.gdetail .gdesc{color:var(--ink);line-height:1.65;font-size:14px;margin:0}
-.gback{all:unset;cursor:pointer;font-family:var(--f1);font-size:12px;letter-spacing:.12em;color:var(--c2);border:1px solid var(--c2);padding:8px 14px;margin-top:6px;align-self:flex-start;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:.2s}
-.gback:hover{background:var(--c2);color:#07040f;box-shadow:0 0 14px var(--c2)}
-a.l{color:var(--c1);text-decoration:none;border-bottom:1px dashed var(--c1)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); Разрыв: 10 пикселей}
+.games div{border:1px solid var(--c1);наполнение: 14px; семейство шрифтов: var(--f1); размер шрифта: 14px; позиция:относительная; overflow:hidden; переход:. 2 шиллинга; курсор:p оинтер; дисплей: гибкость; направление гибкости: колонка; выравнивание-элементы:центр; justify-content:center; минимальная высота: 96 пикселей; text-align:center; Интервал между буквами:. 06em; цвет: var(--c1); Предыстория: RGBA(0,240,255,.04)}
+.games div:hover{background:rgba(0,240,255,.14); преобразование: масштаб(1.05) вращение(-1 градус); box-shadow:0 0 18px var(--c1)}
+.games div .gn{display:block;преобразование текста: заглавные буквы; толщина шрифта: 800; Высота линии: 1,15}
+.games div small{display:block;семейство шрифтов: var(--f2); цвет: var(--тусклый); верхняя часть поля: 6 пикселей; размер шрифта: 11 пикселей; Интервал между буквами:. 1 эм; text-transform:заглавные}
+.gdetail{display:flex;направление гибкости: колонка; Разрыв: 14 пикселей}
+.gdetail .gimg{ширина:100%;высота: 240 пикселей; объект-прилегание:прикрытие; Граница: 1 пиксель твердого Var(--C2); Box-Shadow:0 0 18px RGBA(255,43,214,.4); display:block; Предыстория:#0a0618}
+.gdetail h3{font-family:var(--f1);цвет: var(--c3); маржа:0; размер шрифта: 20 пикселей; text-shadow:0 0 8px var(--c3); преобразование текста: заглавные буквы; Интервал между буквами:. 08em; Высота линии: 1,2}
+.gdetail .gmeta{font-family:var(--f2);цвет: var(--c2); размер шрифта: 12px; Интервал между буквами:. 18 эм; text-transform:заглавные}
+.gdetail .gdesc{color:var(--ink);высота линии: 1,65; размер шрифта: 14px; Маржа:0}
+.gback{all:unset;курсор:p оинтер; семейство шрифтов: var(--f1); размер шрифта: 12px; Интервал между буквами:. 12 эм; цвет: var(--c2); Граница: 1 пиксель твердого Var(--C2); наполнение: 8 пикселей 14 пикселей; верхняя часть поля: 6 пикселей; align-self:flex-start; путь клипа: полигон (8px 0,100% 0,100% калькулятор (100% - 8px), калькулирование (100% - 8px) 100%, 0 100%, 0 8px); переход:. 2s}
+.gback:hover{background:var(--c2);цвет: #07040f; box-shadow:0 0 14px var(--c2)}
+a.l{color:var(--c1);текст-декорация:нет; нижняя граница: 1 пиксель пунктирный var(--c1)}
 a.l:hover{color:var(--c2)}
-.note{color:var(--dim);font-size:12px;margin-top:14px}
-/* === AUDIO CONTROL TOP-RIGHT === */
-.audio-ctl{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(7,4,15,.75);border:1px solid var(--c3);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);backdrop-filter:blur(2px)}
-.audio-ctl .lbl{font-family:var(--f2);font-size:10px;color:var(--c3);letter-spacing:.18em;margin-right:2px;text-transform:uppercase}
-.audio-ctl button{all:unset;cursor:pointer;width:34px;height:30px;color:var(--c3);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-size:14px;transition:.2s;border:1px solid var(--c3);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
-.audio-ctl button:hover{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
-.audio-ctl button.on{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
-.audio-ctl .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:2px}
-.audio-ctl .eq i{display:block;width:3px;background:var(--c3);height:30%;animation:eq .8s ease-in-out infinite}
-.audio-ctl .eq i:nth-child(2){animation-delay:.15s;height:60%}
-.audio-ctl .eq i:nth-child(3){animation-delay:.3s;height:90%}
-.audio-ctl .eq i:nth-child(4){animation-delay:.45s;height:50%}
-.audio-ctl.off .eq i{animation:none;height:30%;opacity:.3}
-@keyframes eq{0%,100%{height:30%}50%{height:100%}}
-@media (max-width:480px){.audio-ctl .lbl{display:none}.audio-ctl{top:8px;right:8px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
-</style>
-</head>
-<body>
-<canvas id="rain"></canvas>
+.note{color:var(--dim);размер шрифта: 12px; Верхняя часть поля: 14 пикселей}
+/* === УПРАВЛЕНИЕ ЗВУКОМ В ВЕРХНЕМ ПРАВОМ УГЛУ === */
+.audio-ctl{позиция:фиксировано;верх: 14 пикселей; справа: 14px; индекс z: 9; дисплей: гибкость; Разрыв: 8 пикселей; выравнивание-элементы:центр; наполнение: 6px 10px; Предыстория: RGBA(7,4,15,.75); граница: 1px твёрдый var(--c3); путь клипа: полигон (8px 0,100% 0,100% калькулятор (100% - 8px), калькулирование (100% - 8px) 100%, 0 100%, 0 8px); backbackground-filter:blur(2px))}
+.audio-ctl .lbl{font-family:var(--f2);размер шрифта: 10 пикселей; цвет: var(--c3); Интервал между буквами:. 18 эм; край справа: 2 пикселя; text-transform:заглавные}
+.audio-ctl button{all:unset;курсор:p оинтер; ширина: 34 пикселя; высота: 30 пикселей; цвет: var(--c3); дисплей: гибкость; выравнивание-элементы:центр; justify-content:center; семейство шрифтов: var(--f1); размер шрифта: 14px; переход:. 2 шиллинга; граница: 1px твёрдый var(--c3); Путь клипа: Полигон (5 пикселей 0,100% 0,100% калькулятора (100% - 5 пикселей), калькулятор (100% - 5 пикселей) 100%, 0 100%, 0 5 пикселей)}
+.audio-ctl button:hover{background:var(--c3);цвет: #07040f; box-shadow:0 0 12px var(--c3)}
+.audio-ctl button.on{background:var(--c3);цвет: #07040f; box-shadow:0 0 12px var(--c3)}
+.audio-ctl .eq{display:inline-flex;Разрыв: 2 пикселя; выравнивание-элементы:flex-end; высота: 14 пикселей; поле-лево:2 пикселя}
+.audio-ctl .eq i{display:block;ширина: 3 пикселя; Предыстория: VAR(--C3); высота: 30%; анимация: эквалайзер . 8s ease-in-out infinite}
+.audio-ctl .eq i:nth-child(2){animation-delay:.15 шиллингов; высота: 60%}
+.audio-ctl .eq i:nth-child(3){animation-delay:.3 шиллинга; высота: 90%}
+.audio-ctl .eq i:nth-child(4){animation-delay:.45 шиллингов; высота: 50%}
+.audio-ctl.off .eq i{animation:none;высота: 30%; Непрозрачность:. 3}
+@keyframes EQ{0%,100%{height:30%}50%{height:100%}}
+/* === РЕГУЛИРОВАНИЕ ГРОМКОСТИ === */
+.audio-ctl .vwrap{display:flex;выравнивание-элементы:центр; Разрыв: 6 пикселей; поля-лево:4px; наполнение влево: 8 пикселей; Лево-граница: 1 пиксель сплошного RGBA (248,238,0,.35)}
+.audio-ctl .vbtn{all:unset;курсор:p оинтер; ширина: 30 пикселей; высота: 30 пикселей; цвет: var(--c3); дисплей: гибкость; выравнивание-элементы:центр; justify-content:center; семейство шрифтов: var(--f1); размер шрифта: 13px; переход:. 2 шиллинга; граница: 1px твёрдый var(--c3); путь клипа: полигон (5px 0,100% 0,100% калькулятор (100% - 5px), калькулирование (100% - 5px) 100%, 0 100%, 0 5px); Высота линии: 1}
+.audio-ctl .vbtn:hover{background:var(--c3);цвет: #07040f; box-shadow:0 0 12px var(--c3)}
+.audio-ctl .vbtn.muted{color:var(--c2);Цвет границы:var(--C2)}
+.audio-ctl .vbtn.muted:hover{background:var(--c2);цвет: #07040f; box-shadow:0 0 12px var(--c2)}
+.audio-ctl вход[type=range]{-webkit-appearance:none;внешность: отсутствует; ширина: 56 пикселей; высота: 6 пикселей; фон: прозрачный; курсор:p оинтер; план:отсутствует}
+.audio-ctl вход[type=range]::-webkit-slider-runnable-track{height:6px;Фон: линейный градиент(90°), VAR(--c3) 0%, VAR(--c3), VAR(--VP,70%), RGBA(248,238,0,.18) var(--vp,70%), RGBA(248,238,0,.18) 100%); граница: 1px твёрдый var(--c3); Путь клипа: многоугольник (3px 0,100% 0,калькулятор (100% - 3px) 100%, 0 100 %)}
+.audio-ctl вход[type=range]::-moz-range-track{height:6px;Предыстория: RGBA(248,238,0,.18); граница: 1px твёрдый var(--c3); Радиус границы:0}
+.audio-ctl input[type=range]::-moz-range-progress{height:6px;Предыстория: VAR(--C3)}
+.audio-ctl вход[type=range]::-webkit-slider-thumb{-webkit-appearance:none;внешность: отсутствует; ширина: 14 пикселей; высота: 18 пикселей; верхняя часть поля: -7 пикселей; Предыстория: VAR(--C3); Граница: 1 пиксель сплошного #07040f; box-shadow:0 0 8px var(--c3); Путь клипа: многоугольник (3px 0,100% 0,калькулятор (100% - 3px) 100%, 0 100 %)}
+.audio-ctl вход[type=range]::-moz-range-thumb{width:14px;высота: 18 пикселей; Предыстория: VAR(--C3); граница: 1 пиксель сплошного #07040f; box-shadow:0 0 8px var(--c3); Радиус границы:0}
+.audio-ctl вход[type=range]:focus-visible{outline:1px пунктирный var(--c3);смещение контура: 3 пикселя}
+.audio-ctl .vpct{font-family:var(--f2);размер шрифта: 10 пикселей; цвет: var(--c3); минимальная ширина: 30 пикселей; text-align:right; Интервал между буквами:. 05em}
+@media (max-width:480px){.audio-ctl вход[type=range]{width:44px}}
+@media (max-width:480px){.audio-ctl .lbl{display:none}.audio-ctl{top:8px;справа: 8 пикселей}}
+@media (предпочитает-reduced-motion:reduce){*{animation-duration:.01s! важно; анимация-итерация-количество:1!важно}}
+</Стиль>
+</голова>
+<Корпус>
+<холст id="дождь"></холст>
 <div class="grid"></div>
-<div class="scan"></div>
+<div class="сканирование"></div>
 
 <div class="audio-ctl off" id="actl">
   <span class="lbl">// ТРЕК</span>
-  <button id="aplay" title="Запустить трек" aria-label="Запустить трек">&#9654;</button>
-  <button id="astop" title="Остановить трек" aria-label="Остановить трек">&#9632;</button>
+  <button id="aplay" title="Запустить трек" aria-label="Запустить трек">&#9654; </кнопка>
+  <button id="astop" title="Остановить трек" aria-label="Остановить трек">&#9632; </кнопка>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</div>
-<audio id="bgm" src="music.mp3" loop preload="auto" autoplay></audio>
+  <span class="vwrap" aria-label="Громкость">
+    <button class="vbtn" id="vbtn" title="Без звука / Со звуком" aria-label="Включить или выключить звук">&#9836; </кнопка>
+    < input type="range" id="vol" min="0" max="100" value="70" aria-label="Громкость трека">
+    <span class="vpct" id="vpct">70</span>
+  </Размах>
+</DIV>
+<audio id="bgm" src="music.mp3" предзагрузка лупа ="авто" автовоспроизведение></аудио>
 
-<main>
+<Главное>
   <div class="tag">// СИСТЕМА ОНЛАЙН · МОСКВА · 2027</div>
   <h1 data-t="ИГОРЬ ИНДИКАТОР">ИГОРЬ ИНДИКАТОР</h1>
-  <div class="sub"><b>&gt;</b> <span id="typed"></span><span class="cur"></span></div>
-  <nav>
-    <button class="btn" data-f="about"><span>ОБО МНЕ</span></button>
-    <button class="btn" data-f="stats"><span>СТАТИСТИКА</span></button>
-    <button class="btn" data-f="games"><span>ИГРЫ</span></button>
-    <button class="btn" data-f="contacts"><span>КОНТАКТЫ</span></button>
-  </nav>
-</main>
+  <div class="sub"><b>> </b> <span id="typed"></span><span класс="cur"></span></div>
+  <навигация>
+    < button class="btn" data-f="about"><span>ОБО МНЕ</span></button>
+    < button class="btn" data-f="stats"><span>СТАТИСТИКА</span></button>
+    <button class="BTN" data-f="games"><span>ИГРЫ</span></button>
+    <button class="BTN" data-f="контакты"><span>КОНТАКТЫ</span></button>
+  </навигация>
+</Главное>
 
 <div class="ticker"><div>/// ИГОРЬ ИНДИКАТОР ВЫХОДИТ НА СВЯЗЬ /// ГОТОВ К КАТКЕ /// РЕАКЦИЯ — 100% /// ОПЫТ НЕ ПРОПЬЁШЬ /// 39 ЛЕТ — И ЭТО ТОЛЬКО ПРОГРЕВ /// МОСКВА НЕ СПИТ ///</div></div>
 
@@ -135,72 +155,108 @@ a.l:hover{color:var(--c2)}
   <div class="bar"><i></i><i></i><i></i><span id="ftitle"></span><button class="x" id="close" aria-label="Закрыть">X</button></div>
   <div class="body" id="fbody"></div>
 </div></div>
-<!-- By Igor Indicator | Igor Indicator | Igor Indicator | Igor Indicator | Igor Indicator | Igor Indicator | By Igor Indicator -->
-<script>
-var GAMES={
-bf6:{title:'BATTLEFIELD 6',genre:'FPS',img:'img/bf6.png',
+<!-- От индикатора Игоря | Индикатор Игоря | Индикатор Игоря | Индикатор Игоря | Индикатор Игоря | Индикатор Игоря | От Игоря Индикатора -->
+<Сценарий>
+ИГРЫ VAR ={
+bf6:{title:'BATTLEFIELD 6', жанр:'FPS',img:'img/bf6.png',
 desc:'Новейшая часть культовой серии шутеров от первого лица. Масштабные сражения на разрушаемых картах будущего, техника, дроны и тактическая командная игра. Главная фишка — динамичная смена обстановки прямо во время боя: погода, время суток и инфраструктура меняются под ногами. Для Игоря Индикатора это полигон, где опыт и реакция решают исход раунда.'},
-sw:{title:'STAR WARS: GALACTIC RACER',genre:'ARCADE RACING',img:'img/swracer.png',
+sw:{title:'STAR WARS: GALACTIC RACER', ЖАНР:'АРКАДНЫЕ ГОНКИ', IMG:'IMG/swracer.png',
 desc:'Аркадный гонщик по мотивам далёкой-далёкой галактики. Гонки на репульсорах через космические трассы, уклонение от астероидов и лазерного огня, прокачка корабля и турниры за место в галактическом рейтинге. Управление отзывчивое, физика прощает ошибки — идеально, чтобы размять реакцию между серьёзными катками.'},
-cp:{title:'CYBERPUNK 2077',genre:'ACTION/RPG',img:'img/cp2077.png',
+cp:{title:'CYBERPUNK 2077', жанр:'ACTION/RPG',img:'img/cp2077.png',
 desc:'Экшен-RPG в открытом мире Найт-Сити. Киберимпланты, корпоративные интриги, неоновый мегаполис и свобода выбора в каждой миссии. Глубокая система прокачки, атмосферный саундтрек и плотный лор — то, что нужно, чтобы отключить голову после турнирного дня и провалиться в чужой неоновый мир.'},
-red:{title:'REDSEC',genre:'BATTLE ROYALE',img:'img/redsec.png',
+red:{title:'REDSEC',жанр:'BATTLE ROYALE',img:'img/redsec.png',
 desc:'Королевская битва в киберпанк-сеттинге. 60 игроков, разрушаемая арена под куполом, импланты и гаджеты вместо классической брони. Зона сужается быстро, лут выпадает рандомно — выживают самые хладнокровные и быстрые. Именно здесь Индикатор доказывает, что 39 лет — это не приговор, а преимущество в тайминге и чтении карты.'}
 };
 
 var F={
-about:{t:'about.php',h:'<h2>// ОБО МНЕ</h2><p><span class="k">Имя:</span> Игорь</p><p><span class="k">Фамилия:</span> Башлыков</p><p><span class="k">Ник:</span> Индикатор</p><p><span class="k">Возраст:</span> 39 лет</p><p><span class="k">Город:</span> Москва</p><p>Киберспортсмен, который доказывает: в мире неона и миллисекунд опыт решает. Холодная голова, быстрые руки, чёткий тайминг — всё в одном Индикаторе.</p>'},
-stats:{t:'stats.php',h:'<h2>// СТАТИСТИКА</h2><div class="row"><div class="stat"><b data-n="39">0</b>ЛЕТ</div><div class="stat"><b data-n="100">0</b>% ФОКУС</div><div class="stat"><b data-n="12">0</b>/2 ОНЛАЙН</div></div><div class="meter"><div><span>РЕАКЦИЯ</span><span>100%</span></div><u style="--v:100%"></u></div><div class="meter"><div><span>ТАКТИКА</span><span>99%</span></div><u style="--v:99%"></u></div><div class="meter"><div><span>КОМАНДНАЯ ИГРА</span><span>99%</span></div><u style="--v:99%"></u></div><div class="meter"><div><span>ХЛАДНОКРОВИЕ</span><span>99%</span></div><u style="--v:100%"></u></div>'},
-games:{t:'games.php',h:'<h2>// ИГРЫ</h2><p class="note" style="margin-top:0;margin-bottom:14px">Нажми на ячейку, чтобы открыть карточку игры.</p><div class="games"><div data-game="bf6"><span class="gn">BATTLEFIELD 6</span><small>FPS</small></div><div data-game="sw"><span class="gn">STAR WARS: GALACTIC RACER</span><small>ARCADE RACING</small></div><div data-game="cp"><span class="gn">CYBERPUNK 2077</span><small>ACTION/RPG</small></div><div data-game="red"><span class="gn">REDSEC</span><small>BATTLE ROYALE</small></div></div>'},
-contacts:{t:'contacts.php',h:'<h2>// КОНТАКТЫ</h2><p><span class="k">Локация:</span> Москва, Россия</p><p><span class="k">Сообщество ВКонтакте:</span> <a class="l" href="https://vk.ru/IndicatorGaming">Нажмите здесь</a></p><p><span class="k">Telegram-сообщество:</span> <a class="l" href="https://t.me/IndicatorGaming">Нажмите здесь</a></p><p><span class="k">Discord:</span> <a class="l" href="https://discord.com/users/707502604061769750">Нажмите здесь</a></p><p><span class="k">Почта:</span> <a class="l" href="mailto:indicatorgaming@gmail.com">Нажмите здесь</a></p>'}};
+about:{t:'about.php',h:'<h2>// ОБО МНЕ</h2><p><span class="k">Имя:</span> Игорь</p><p><span класс="k">Фамилия:</span> Башлыков</p><p><span класс="k">Ник:</span> Индикатор</p><p><span класс="k">Возраст: </span> 39 лет</p><p><span class="k">Город:</span> Москва</p><p>Киберспортсмен, который доказывает: в мире неона и миллисекунд опыт решает. Холодная голова, быстрые руки, чёткий тайминг — всё в одном Индикаторе.</p>'},
+stats:{t:'stats.php',h:'<h2>// СТАТИСТИКА</h2><div class="row"><div class="stat"><b data-n="39">0</b>ЛЕТ</div><div class="stat"><b data-n="100">0</b>% ФОКУС</div><div class="stat"><b data-n="12">0</b>/2 ОНЛАЙН</div></div>< div class="meter"><div><span>РЕАКЦИЯ</span><span>100%</span></div><u style="--v:100%"></u></div><div class="meter"><div><span>ТАКТИКА</span><span>99%</span></div><u style="--v:99%"></u></div><divdiv class="meter"><div><span>КОМАНДНАЯ ИГРА</span><span>99%</span></div><u style="--v:99%"></u></div><div class="meter"><div><span>ХЛАДНОКРОВИЕ</span><span>99%</span></div><u style="--v:100%"></u></div>'},
+игры:{t:'games.php',h:'<h2>// ИГРЫ</h2><p class="note" style="margin-top:0; margin-bottom:14px">Нажми на ячейку, чтобы открыть карточку игры.</p><div class="games"><div data-game="bf6"><span class="gn">BATTLEFIELD 6</span><small>FPS</small></div><div data-game="sw"><span class="GN">STAR WARS: GALACTIC RACER</span><small>ARCADE RACING</small></div><div data-game="cp" ><span class="gn">CYBERPUNK 2077</span><small>ACTION/RPG</small></div><div data-game="red"><span class="gn">REDSEC</span><small>BATTLE ROYALE</small></div></div>'},
+контакты:{t:'contacts.php',h:'<h2>// КОНТАКТЫ</h2><p><span class="k">Локация:</span> Москва, Россия</p><p><span class="k">Сообщество ВКонтакте:</span> <a class="l" href="https://vk.ru/IndicatorGaming">Нажмите здесь</a></p><p><span class="k">Telegram-сообщество: </span> <a class="l" href="https://t.me/IndicatorGaming">Нажмите здесь</a></p><p><span class="k">Discord:</span> <a class="l" href="https://discord.com/users/707502604061769750">Нажмите здесь</a></p><p><span class="k">Почта:</span> <a class="l" href="mailto:indicatorgaming@gmail.com">Нажмите здесь</a></p>'}};
 
-var veil=document.getElementById('veil'),fb=document.getElementById('fbody'),ft=document.getElementById('ftitle');
-function openF(k,keep){var d=F[k];if(!d)return;ft.textContent=d.t;fb.innerHTML=d.h;veil.classList.add('on');
-var fr=document.getElementById('frame');fr.style.animation='none';void fr.offsetWidth;fr.style.animation='';
-fb.querySelectorAll('[data-n]').forEach(function(e){var n=+e.dataset.n,i=0,t=setInterval(function(){i+=Math.ceil(n/30);if(i>=n){i=n;clearInterval(t)}e.textContent=i},35)});
+var вуаль=документ. getElementById('veil'),fb=document. getElementById('fbody'),ft=document. getElementById ('заголовок');
+функция openF(k,keep){var d=F[k];if(!d)return;ft.textContent=d.t; Facebook. innerHTML=d.h; Вуаль. classList. add('on');
+var fr=документ. getElementById('frame');fr.style. animation= «нет»; void fr.offsetWidth;fr.style. Анимация='';
+Facebook. querySelectorAll('[data-n]'). forEach(function(e){var n=+e.dataset.n,i=0,t=setInterval(function(){i+=Математика.CEIL(N/30); if(i>=n){i=n;clearInterval(t)}e.textContent=i},35)});
 bindGames();
-if(!keep)location.hash=k}
-function bindGames(){fb.querySelectorAll('[data-game]').forEach(function(c){c.onclick=function(){openGame(c.dataset.game)}});}
-function openGame(id){var g=GAMES[id];if(!g)return;
-fb.innerHTML='<div class="gdetail"><img class="gimg" src="'+g.img+'" alt="'+g.title+'"><h3>'+g.title+'</h3><div class="gmeta">// '+g.genre+'</div><p class="gdesc">'+g.desc+'</p><button class="gback" id="gback">&lt; НАЗАД К ИГРАМ</button></div>';
-var b=document.getElementById('gback');if(b)b.onclick=function(){openF('games',true)};
-var fr=document.getElementById('frame');fr.style.animation='none';void fr.offsetWidth;fr.style.animation='';}
-function closeF(){veil.classList.remove('on');history.replaceState(null,'',location.pathname+location.search)}
-document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){openF(b.dataset.f)}});
-document.getElementById('close').onclick=closeF;
-veil.onclick=function(e){if(e.target===veil)closeF()};
-document.onkeydown=function(e){if(e.key==='Escape')closeF()};
-function route(){var k=location.hash.slice(1);if(F[k])openF(k,true);else veil.classList.remove('on')}
-window.addEventListener('hashchange',route);route();
+если(!сохранить)местоположение. hash=k}
+функция bindGames(){fb.querySelectorAll('[data-game]'). forEach(function(c){c.onclick=function(){openGame(c.dataset).Игра)}});}
+функция openGame(id){var g=GAMES[id];if(!g)return;
+Facebook. innerHTML='<div class="gdetail"><img class="gimg" src="'+g.img+'" alt="'+g.title+'"><h3>'+g.title+'</h3><div class="gmeta">// '+g.genre+'</div><p class="gdesc">'+g.desc+'</p><button class="gback" id="gback">< НАЗАД к ИГРАМ</button></div>';
+var b=документ. getElementById ('gback'); if(b)b.onclick=function(){openF('games',true)};
+var fr=документ. getElementById('frame');fr.style. animation= «нет»; void fr.offsetWidth;fr.style. Анимация='';}
+функция closeF(){veil.classList. удалить (включить); История. заменитьState(null,'',location.Pathname+location. Поиск)}
+Документ. querySelectorAll('[data-f]'). forEach(function(b){b.onclick=function(){openF(b.dataset.f)}});
+Документ. getElementById ('близко'). onclick=closeF;
+Вуаль. onclick=function(e){if(e.target===veil)closeF()};
+Документ. onkeydown=function(e){if(e.key==='Escape')closeF()};
+функция route(){var k=location.Хэш. срез(1); if(F[k])openF(k,true); Иначе Вейл. classList. удалить('включено')}
+Окно. addEventListener ('hashchange', маршрут); Маршрут();
 
-/* === AUDIO PLAYER === */
-var bgm=document.getElementById('bgm'),actl=document.getElementById('actl'),
-    abtnPlay=document.getElementById('aplay'),abtnStop=document.getElementById('astop');
-function audioOn(){actl.classList.remove('off');abtnPlay.classList.add('on');abtnStop.classList.remove('on');
-var p=bgm.play();if(p&&p.catch)p.catch(function(){actl.classList.add('off');abtnPlay.classList.remove('on')});}
-function audioOff(){bgm.pause();bgm.currentTime=0;actl.classList.add('off');abtnPlay.classList.remove('on');abtnStop.classList.add('on');setTimeout(function(){abtnStop.classList.remove('on')},400);}
-abtnPlay.onclick=audioOn;
-abtnStop.onclick=audioOff;
-bgm.addEventListener('playing',function(){actl.classList.remove('off');abtnPlay.classList.add('on')});
-bgm.addEventListener('pause',function(){if(bgm.currentTime===0){actl.classList.add('off');abtnPlay.classList.remove('on')}});
-/* autoplay on load (browsers may block — first user gesture falls back) */
-window.addEventListener('DOMContentLoaded',function(){audioOn();});
-document.addEventListener('click',function once(){if(bgm.paused){audioOn()}document.removeEventListener('click',once)},{once:true});
-document.addEventListener('keydown',function once(){if(bgm.paused){audioOn()}document.removeEventListener('keydown',once)},{once:true});
+/* === АУДИОПЛЕЕР === */
+var bgm=документ. getElementById('bgm'),actl=document. getElementById('actl'),
+ abtnPlay=document. getElementById('aplay'),abtnStop=document. getElementById ('astop');
+функция audioOn(){actl.classList. удалить ('выключить'); abtnPlay. classList. add('on'); abtnStop. classList. удалить('включено');
+var p=bgm. play(); if(p&p.catch)p.catch(function(){actl.classList. add('выключено'); abtnPlay. classList. удалить('включено')});}
+функция audioOff(){bgm.пауза(); bgm. currentTime=0; ACTL. classList. add('выключено'); abtnPlay. classList. удалить (включить); abtnStop. classList. add('on'); setTimeout(function(){abtnStop.classList. удалить ('включено')},400);}
+abtnPlay. onclick=audioOn;
+abtnStop. onclick=audioOff;
+bgm. addEventListener('playing',function(){actl.classList. удалить ('выключить'); abtnPlay. classList. add('on')});
+bgm. addEventListener('pause',function(){if(bgm.currentTime===0){actl.classList. add('выключено'); abtnPlay. classList. удалить('включено')}});
+/* автовоспроизведение при загрузке (браузеры могут блокировать — первый жест пользователя отступает) */
+Окно. addEventListener('DOMContentLoaded',функция(){audioOn();});
+Документ. addEventListener('click',function once(){if(bgm.пауза){audioOn()}документ. removeEventListener('click',once)},{once:true});
+Документ. addEventListener('keydown',function once(){if(bgm.пауза){audioOn()}документ. removeEventListener('keydown',once)},{once:true});
 
-var L=['Игорь Башлыков, 39 лет, Москва','Киберспортсмен. Легенда в процессе загрузки…','Нажми на кнопку, чтобы открыть окно'],li=0,ci=0,del=false,ty=document.getElementById('typed');
-(function tick(){var s=L[li];ty.textContent=s.slice(0,ci);
+/* === РЕГУЛИРОВАНИЕ ГРОМКОСТИ === */
+var volSlider=document. getElementById('vol'),volBtn=document. getElementById('vbtn'),volPct=document. getElementById('vpct');
+var lastVol=0.7;            /* последнее значение громкости до mute (0..1) */
+var ICON_ON='&#9835;', ICON_OFF='&#9834;'; /* ♫ / ♩ */
+функция applyVol(v){ /* v: 0..1 */
+ bgm. объём=v;
+ bgm. muted=(v===0);
+ volSlider. стиль. setProperty('--vp', Math.круглый (v*100)+'%');
+ volPct. textContent=Математика. круглый (v*100);
+  if(v===0){volBtn.innerHTML=ICON_OFF; volBtn. classList. add('muted'); volBtn. title='Включить звук'}
+  else{volBtn.innerHTML=ICON_ON; volBtn. classList. удалить ('приглушённо'); volBtn. title='Без звука'; lastVol=v;}
+}
+/* инициализация громкости из значения слайдера (70%) */
+applyVol(volSlider).стоимость/100);
+/* слайдер */
+volSlider. addEventListener('input',function(){applyVol(volSlider.стоимость/100)});
+/* кнопка mute: при нажатии запоминаем текущую громкость и ставим 0; при втором нажатии возвращаем */
+volBtn. onclick=function(){
+  if(bgm.объём===0||bgm. приглушённо){
+    applyVol(lastVol>0?lastVol:0.7);
+ volSlider. значение=Математика. round(lastVol>0?lastVol:0.7)*100);
+  }Другое{
+ lastVol=bgm. объём;
+    applyVol(0);
+ volSlider. value=0;
+  }
+};
+/* горячие клавиши: ↑/↓ меняют громкость на 5%, M — mute */
+Документ. addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'||e.target. tagName==='TEXTAREA')return;
+  if(e.key==='ArrowUp'){e.preventDefault();var v=Математика. min(1, bgm.объём+0,05); applyVol(v); volSlider. значение=Математика. круглый (v*100);}
+  else if(e.key==='ArrowDown'){e.preventDefault();var v=Математика. макс(0, bgm.объём — 0,05); applyVol(v); volSlider. значение=Математика. круглый (v*100);}
+  else if(e.key=='m'||e.key==='M'||e.key==='ь'||e.key==='Ь'){volBtn.щелкните();}
+});
+
+
+var L=['Игорь Башлыков, 39 лет, Москва','Киберспортсмен. Легенда в процессе загрузки...','Нажми на кнопку, чтобы открыть окно'],li=0,ci=0,del=false,ty=document. getElementById('typed');
+(функция tick(){var s=L[li]; Спасибо. textContent=s.slice(0,ci);
 if(!del&&ci<s.length){ci++;setTimeout(tick,60)}else if(!del){del=true;setTimeout(tick,1800)}
-else if(ci>0){ci--;setTimeout(tick,25)}else{del=false;li=(li+1)%L.length;setTimeout(tick,300)}})();
+в противном случае if(ci>0){ci--;setTimeout(tick,25)}else{del=false; li=(li+1)%L. длина; setTimeout(tick,300))}})();
 
-var c=document.getElementById('rain'),x=c.getContext('2d'),cols,drops,W,H;
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*-50}
-rs();addEventListener('resize',rs);
+var c=документ. getElementById('rain'),x=c.getContext('2d'),cols,drops,W,H;
+функция rs(){W=c.width=innerWidth;H=c.height=внутренняя высота; cols=Математика. этаж (W/18); дроп=[]; for(var i=0; I<Cols; i++)drops[i]=Математика. случайный()*-50}
+rs(); addEventListener ('resize', rs);
 var ch='01アイウエオカキクケコサシスセソ<>/\\{}$#';
 setInterval(function(){x.fillStyle='rgba(7,4,15,.12)';x.fillRect(0,0,W,H);x.font='16px monospace';
-for(var i=0;i<cols;i++){x.fillStyle=Math.random()>.97?'#ff2bd6':'#00f0ff';x.globalAlpha=.55;
-x.fillText(ch[Math.floor(Math.random()*ch.length)],i*18,drops[i]*18);
-if(drops[i]*18>H&&Math.random()>.975)drops[i]=0;drops[i]++}x.globalAlpha=1},55);
-</script>
-</body>
+for(var i=0; I<Cols; i++){x.fillStyle=Math.случайно()>. 97? '#ff2bd6':'#00f0ff';x.globalAlpha=. 55;
+x.fillText(ch[Math.этаж (Math.random()*ch.length)],i*18,drops[i]*18);
+if(drops[i]*18>H&&Math.случайно()>. 975)drops[i]=0; drops[i]++}x.globalAlpha=1},55);
+</Сценарий>
+</Корпус>
 </html>
