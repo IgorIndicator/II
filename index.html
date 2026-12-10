@@ -90,9 +90,9 @@ a.l:hover{color:var(--c2)}
 /* === AUDIO CONTROL TOP-RIGHT === */
 .audio-ctl{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(7,4,15,.75);border:1px solid var(--c3);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);backdrop-filter:blur(2px)}
 .audio-ctl .lbl{font-family:var(--f2);font-size:10px;color:var(--c3);letter-spacing:.18em;margin-right:2px;text-transform:uppercase}
-.audio-ctl button{all:unset;cursor:pointer;width:34px;height:30px;color:var(--c3);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-size:14px;transition:.2s;border:1px solid var(--c3);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
-.audio-ctl button:hover{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
-.audio-ctl button.on{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
+.audio-ctl .pp{all:unset;cursor:pointer;width:38px;height:30px;color:var(--c3);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-size:14px;transition:.2s;border:1px solid var(--c3);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.audio-ctl .pp:hover{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
+.audio-ctl .pp.on{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
 .audio-ctl .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:2px}
 .audio-ctl .eq i{display:block;width:3px;background:var(--c3);height:30%;animation:eq .8s ease-in-out infinite}
 .audio-ctl .eq i:nth-child(2){animation-delay:.15s;height:60%}
@@ -100,6 +100,9 @@ a.l:hover{color:var(--c2)}
 .audio-ctl .eq i:nth-child(4){animation-delay:.45s;height:50%}
 .audio-ctl.off .eq i{animation:none;height:30%;opacity:.3}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
+/* mute-метка — мигает, пока трек приглушен */
+.audio-ctl .mutbadge{display:none;font-family:var(--f2);font-size:9px;color:var(--c2);letter-spacing:.14em;border:1px solid var(--c2);padding:2px 6px;text-transform:uppercase;animation:bl 1s steps(2) infinite}
+.audio-ctl.is-muted .mutbadge{display:inline-block}
 /* === VOLUME CONTROL === */
 .audio-ctl .vwrap{display:flex;align-items:center;gap:6px;margin-left:4px;padding-left:8px;border-left:1px solid rgba(248,238,0,.35)}
 .audio-ctl .vbtn{all:unset;cursor:pointer;width:30px;height:30px;color:var(--c3);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-size:13px;transition:.2s;border:1px solid var(--c3);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);line-height:1}
@@ -124,10 +127,10 @@ a.l:hover{color:var(--c2)}
 <div class="grid"></div>
 <div class="scan"></div>
 
-<div class="audio-ctl off" id="actl">
+<div class="audio-ctl off is-muted" id="actl">
   <span class="lbl">// ТРЕК</span>
-  <button id="aplay" title="Запустить трек" aria-label="Запустить трек">&#9654;</button>
-  <button id="astop" title="Остановить трек" aria-label="Остановить трек">&#9632;</button>
+  <button class="pp" id="app" title="Воспроизведение / Пауза" aria-label="Воспроизведение или пауза трека">&#9654;</button>
+  <span class="mutbadge" aria-label="Трек приглушен, кликни для звука">MUTE</span>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <span class="vwrap" aria-label="Громкость">
     <button class="vbtn" id="vbtn" title="Без звука / Со звуком" aria-label="Включить или выключить звук">&#9836;</button>
@@ -135,7 +138,7 @@ a.l:hover{color:var(--c2)}
     <span class="vpct" id="vpct">70</span>
   </span>
 </div>
-<audio id="bgm" src="music.mp3" loop preload="auto" autoplay></audio>
+<audio id="bgm" src="music.mp3" loop preload="auto" muted></audio>
 
 <main>
   <div class="tag">// СИСТЕМА ОНЛАЙН · МОСКВА · 2027</div>
@@ -165,7 +168,7 @@ desc:'Аркадный гонщик по мотивам далёкой-далё�
 cp:{title:'CYBERPUNK 2077',genre:'ACTION/RPG',img:'img/cp2077.png',
 desc:'Экшен-RPG в открытом мире Найт-Сити. Киберимпланты, корпоративные интриги, неоновый мегаполис и свобода выбора в каждой миссии. Глубокая система прокачки, атмосферный саундтрек и плотный лор — то, что нужно, чтобы отключить голову после турнирного дня и провалиться в чужой неоновый мир.'},
 red:{title:'REDSEC',genre:'BATTLE ROYALE',img:'img/redsec.png',
-desc:'Бесплатная королевская битва во вселенной Battlefield 6. До 100 игроков, отряды по четыре человека или пары. Бои идут в Форт-Линдоне, где пляжный городок Южной Калифорнии соседствует с секретным военным объектом. Именно здесь Индикатор доказывает, что 39 лет — это преимущество в тайминге и чтении карты.'}
+desc:'Бесплатная королевская битва во вселенной Battlefield 6. До 100 игроков, отряды по четыре человека или пары. Бои идут в Форт-Линдоне, где пляжный городок Южной Калифорнии соседствует с секретным военным объектом. Окружение разрушается, техника даёт серьёзное преимущество, а огненное кольцо мгновенно уничтожает отставших. Именно здесь Индикатор доказывает, что 39 лет — это преимущество в тайминге и чтении карты.'}
 };
 
 var F={
@@ -193,53 +196,119 @@ document.onkeydown=function(e){if(e.key==='Escape')closeF()};
 function route(){var k=location.hash.slice(1);if(F[k])openF(k,true);else veil.classList.remove('on')}
 window.addEventListener('hashchange',route);route();
 
-/* === AUDIO PLAYER === */
+/* === AUDIO PLAYER ===
+ * Логика:
+ *   1) При загрузке запускаем поток в muted-режиме (muted-плей разрешён всегда).
+ *   2) Кнопка Play/Pause — тоггл воспроизведения.
+ *   3) При ПЕРВОМ взаимодействии пользователя (клик/тач/клавиша/скролл/перемещение слайдера)
+ *      снимаем mute — трек продолжает играть с того же места, но уже со звуком.
+ *   4) Регулятор громкости и кнопка mute работают как обычно после разблокировки.
+ */
 var bgm=document.getElementById('bgm'),actl=document.getElementById('actl'),
-    abtnPlay=document.getElementById('aplay'),abtnStop=document.getElementById('astop');
-function audioOn(){actl.classList.remove('off');abtnPlay.classList.add('on');abtnStop.classList.remove('on');
-var p=bgm.play();if(p&&p.catch)p.catch(function(){actl.classList.add('off');abtnPlay.classList.remove('on')});}
-function audioOff(){bgm.pause();bgm.currentTime=0;actl.classList.add('off');abtnPlay.classList.remove('on');abtnStop.classList.add('on');setTimeout(function(){abtnStop.classList.remove('on')},400);}
-abtnPlay.onclick=audioOn;
-abtnStop.onclick=audioOff;
-bgm.addEventListener('playing',function(){actl.classList.remove('off');abtnPlay.classList.add('on')});
-bgm.addEventListener('pause',function(){if(bgm.currentTime===0){actl.classList.add('off');abtnPlay.classList.remove('on')}});
-/* autoplay on load (browsers may block — first user gesture falls back) */
-window.addEventListener('DOMContentLoaded',function(){audioOn();});
-document.addEventListener('click',function once(){if(bgm.paused){audioOn()}document.removeEventListener('click',once)},{once:true});
-document.addEventListener('keydown',function once(){if(bgm.paused){audioOn()}document.removeEventListener('keydown',once)},{once:true});
+    ppBtn=document.getElementById('app'),
+    volSlider=document.getElementById('vol'),volBtn=document.getElementById('vbtn'),volPct=document.getElementById('vpct');
+var ICON_PLAY='&#9654;', ICON_PAUSE='&#10073;&#10073;';   /* ▶ / ‖‖ */
+var ICON_ON='&#9835;', ICON_OFF='&#9834;';                /* ♫ / ♩ */
+var lastVol=0.7, userUnlocked=false;
 
-/* === VOLUME CONTROL === */
-var volSlider=document.getElementById('vol'),volBtn=document.getElementById('vbtn'),volPct=document.getElementById('vpct');
-var lastVol=0.7;            /* последнее значение громкости до mute (0..1) */
-var ICON_ON='&#9835;', ICON_OFF='&#9834;';   /* ♫ / ♩ */
-function applyVol(v){        /* v: 0..1 */
+/* --- обновление UI в зависимости от состояния --- */
+function syncUI(){
+  var playing=!bgm.paused && !bgm.ended;
+  /* кнопка play/pause */
+  ppBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  ppBtn.classList.toggle('on', playing);
+  ppBtn.title = playing ? 'Пауза' : 'Воспроизведение';
+  ppBtn.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизведение');
+  /* эквалайзер */
+  actl.classList.toggle('off', !playing);
+  /* mute-метка */
+  actl.classList.toggle('is-muted', bgm.muted || bgm.volume===0);
+}
+
+/* --- громкость --- */
+function applyVol(v){
+  v=Math.max(0,Math.min(1,v));
   bgm.volume=v;
-  bgm.muted=(v===0);
+  /* если пользователь уже разблокировал звук — mute только если v===0 */
+  bgm.muted = userUnlocked ? (v===0) : true;
   volSlider.style.setProperty('--vp',Math.round(v*100)+'%');
   volPct.textContent=Math.round(v*100);
   if(v===0){volBtn.innerHTML=ICON_OFF;volBtn.classList.add('muted');volBtn.title='Включить звук'}
   else{volBtn.innerHTML=ICON_ON;volBtn.classList.remove('muted');volBtn.title='Без звука';lastVol=v;}
+  syncUI();
 }
-/* инициализация громкости из значения слайдера (70%) */
-applyVol(volSlider.value/100);
-/* слайдер */
-volSlider.addEventListener('input',function(){applyVol(volSlider.value/100)});
-/* кнопка mute: при нажатии запоминаем текущую громкость и ставим 0; при втором нажатии возвращаем */
+volSlider.value=70; applyVol(0.7);
+volSlider.addEventListener('input',function(){
+  unlockAudio();                 /* любое движение слайдера = жест */
+  applyVol(volSlider.value/100);
+});
+
+/* --- mute-кнопка --- */
 volBtn.onclick=function(){
+  unlockAudio();
   if(bgm.volume===0||bgm.muted){
-    applyVol(lastVol>0?lastVol:0.7);
-    volSlider.value=Math.round((lastVol>0?lastVol:0.7)*100);
+    var v=lastVol>0?lastVol:0.7;
+    applyVol(v); volSlider.value=Math.round(v*100);
   }else{
     lastVol=bgm.volume;
-    applyVol(0);
-    volSlider.value=0;
+    applyVol(0); volSlider.value=0;
   }
 };
-/* горячие клавиши: ↑/↓ меняют громкость на 5%, M — mute */
+
+/* --- кнопка Play/Pause --- */
+function togglePlay(){
+  unlockAudio();
+  if(bgm.paused){
+    var p=bgm.play();
+    if(p&&p.catch)p.catch(function(){/* блокировка — дождёмся жеста */});
+  }else{
+    bgm.pause();
+  }
+}
+ppBtn.onclick=togglePlay;
+
+/* --- авто-старт в muted-режиме при загрузке --- */
+function startMuted(){
+  bgm.muted=true;
+  var p=bgm.play();
+  if(p&&p.then){p.then(syncUI).catch(function(){syncUI();});}
+  else{syncUI();}
+}
+window.addEventListener('DOMContentLoaded',startMuted);
+if(document.readyState!=='loading'){startMuted();}
+
+/* --- снятие mute при первом взаимодействии пользователя --- */
+function unlockAudio(){
+  if(userUnlocked)return;
+  userUnlocked=true;
+  bgm.muted = (bgm.volume===0);
+  syncUI();
+  /* если поток не запустился ранее (блокировка браузера) — пробуем сейчас */
+  if(bgm.paused){
+    var p=bgm.play();
+    if(p&&p.catch)p.catch(function(){});
+  }
+}
+/* Жесты, считающиеся разблокировкой звука: клик, тач, нажатие клавиши, указатель, скролл */
+['click','keydown','touchstart','pointerdown'].forEach(function(ev){
+  document.addEventListener(ev,unlockAudio,{once:false});
+});
+window.addEventListener('scroll',unlockAudio,{once:false,passive:true});
+/* Клик по mute-метке тоже снимает mute */
+document.querySelector('.mutbadge').addEventListener('click',function(){unlockAudio();if(bgm.muted&&bgm.volume>0){bgm.muted=false;syncUI()}});
+
+/* --- синхронизация UI с реальным состоянием аудио --- */
+bgm.addEventListener('playing',syncUI);
+bgm.addEventListener('pause',syncUI);
+bgm.addEventListener('volumechange',syncUI);
+bgm.addEventListener('ended',syncUI);
+
+/* --- горячие клавиши --- */
 document.addEventListener('keydown',function(e){
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
-  if(e.key==='ArrowUp'){e.preventDefault();var v=Math.min(1,bgm.volume+0.05);applyVol(v);volSlider.value=Math.round(v*100);}
-  else if(e.key==='ArrowDown'){e.preventDefault();var v=Math.max(0,bgm.volume-0.05);applyVol(v);volSlider.value=Math.round(v*100);}
+  if(e.key===' '){e.preventDefault();togglePlay();}                         /* пробел — play/pause */
+  else if(e.key==='ArrowUp'){e.preventDefault();unlockAudio();var v=Math.min(1,bgm.volume+0.05);applyVol(v);volSlider.value=Math.round(v*100);}
+  else if(e.key==='ArrowDown'){e.preventDefault();unlockAudio();var v=Math.max(0,bgm.volume-0.05);applyVol(v);volSlider.value=Math.round(v*100);}
   else if(e.key==='m'||e.key==='M'||e.key==='ь'||e.key==='Ь'){volBtn.click();}
 });
 
