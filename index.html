@@ -53,7 +53,7 @@ clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 
 .veil{position:fixed;inset:0;z-index:10;background:rgba(3,1,10,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:14px}
 .veil.on{display:flex;animation:vin .25s}
 @keyframes vin{from{opacity:0}}
-.frame{width:min(680px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--c1);box-shadow:0 0 30px rgba(0,240,255,.35),inset 0 0 40px rgba(255,43,214,.08);animation:open .55s steps(14) both}
+.frame{width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--c1);box-shadow:0 0 30px rgba(0,240,255,.35),inset 0 0 40px rgba(255,43,214,.08);animation:open .55s steps(14) both}
 @keyframes open{0%{transform:scaleY(.01) scaleX(1.4);filter:hue-rotate(90deg);opacity:0}40%{transform:scaleY(1) scaleX(.9);opacity:1}60%{transform:translateX(8px)}80%{transform:translateX(-5px)}100%{transform:none;filter:none}}
 .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#07040f;font-family:var(--f1);font-size:12px;letter-spacing:.12em}
 .bar i{width:10px;height:10px;border-radius:50%;background:#07040f;opacity:.7}
@@ -72,13 +72,35 @@ clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 
 .meter u{display:block;height:8px;background:#1b1238;margin-top:4px;text-decoration:none;position:relative;overflow:hidden}
 .meter u::before{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));animation:fill 1.4s .2s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes fill{to{width:var(--v)}}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.games div{border:1px solid var(--c1);padding:14px;text-align:center;font-family:var(--f1);font-size:13px;position:relative;overflow:hidden;transition:.2s}
-.games div:hover{background:rgba(0,240,255,.12);transform:scale(1.05) rotate(-1deg);box-shadow:0 0 18px var(--c1)}
-.games small{display:block;font-family:var(--f2);color:var(--dim);margin-top:4px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.games div{border:1px solid var(--c1);padding:14px;font-family:var(--f1);font-size:14px;position:relative;overflow:hidden;transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;text-align:center;letter-spacing:.06em;color:var(--c1);background:rgba(0,240,255,.04)}
+.games div:hover{background:rgba(0,240,255,.14);transform:scale(1.05) rotate(-1deg);box-shadow:0 0 18px var(--c1)}
+.games div .gn{display:block;text-transform:uppercase;font-weight:800;line-height:1.15}
+.games div small{display:block;font-family:var(--f2);color:var(--dim);margin-top:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.gdetail{display:flex;flex-direction:column;gap:14px}
+.gdetail .gimg{width:100%;height:240px;object-fit:cover;border:1px solid var(--c2);box-shadow:0 0 18px rgba(255,43,214,.4);display:block;background:#0a0618}
+.gdetail h3{font-family:var(--f1);color:var(--c3);margin:0;font-size:20px;text-shadow:0 0 8px var(--c3);text-transform:uppercase;letter-spacing:.08em;line-height:1.2}
+.gdetail .gmeta{font-family:var(--f2);color:var(--c2);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.gdetail .gdesc{color:var(--ink);line-height:1.65;font-size:14px;margin:0}
+.gback{all:unset;cursor:pointer;font-family:var(--f1);font-size:12px;letter-spacing:.12em;color:var(--c2);border:1px solid var(--c2);padding:8px 14px;margin-top:6px;align-self:flex-start;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:.2s}
+.gback:hover{background:var(--c2);color:#07040f;box-shadow:0 0 14px var(--c2)}
 a.l{color:var(--c1);text-decoration:none;border-bottom:1px dashed var(--c1)}
 a.l:hover{color:var(--c2)}
 .note{color:var(--dim);font-size:12px;margin-top:14px}
+/* === AUDIO CONTROL TOP-RIGHT === */
+.audio-ctl{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(7,4,15,.75);border:1px solid var(--c3);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);backdrop-filter:blur(2px)}
+.audio-ctl .lbl{font-family:var(--f2);font-size:10px;color:var(--c3);letter-spacing:.18em;margin-right:2px;text-transform:uppercase}
+.audio-ctl button{all:unset;cursor:pointer;width:34px;height:30px;color:var(--c3);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-size:14px;transition:.2s;border:1px solid var(--c3);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.audio-ctl button:hover{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
+.audio-ctl button.on{background:var(--c3);color:#07040f;box-shadow:0 0 12px var(--c3)}
+.audio-ctl .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:2px}
+.audio-ctl .eq i{display:block;width:3px;background:var(--c3);height:30%;animation:eq .8s ease-in-out infinite}
+.audio-ctl .eq i:nth-child(2){animation-delay:.15s;height:60%}
+.audio-ctl .eq i:nth-child(3){animation-delay:.3s;height:90%}
+.audio-ctl .eq i:nth-child(4){animation-delay:.45s;height:50%}
+.audio-ctl.off .eq i{animation:none;height:30%;opacity:.3}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+@media (max-width:480px){.audio-ctl .lbl{display:none}.audio-ctl{top:8px;right:8px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -86,6 +108,14 @@ a.l:hover{color:var(--c2)}
 <canvas id="rain"></canvas>
 <div class="grid"></div>
 <div class="scan"></div>
+
+<div class="audio-ctl off" id="actl">
+  <span class="lbl">// ТРЕК</span>
+  <button id="aplay" title="Запустить трек" aria-label="Запустить трек">&#9654;</button>
+  <button id="astop" title="Остановить трек" aria-label="Остановить трек">&#9632;</button>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
+<audio id="bgm" src="music.mp3" loop preload="auto" autoplay></audio>
 
 <main>
   <div class="tag">// СИСТЕМА ОНЛАЙН · МОСКВА · 2027</div>
@@ -107,16 +137,34 @@ a.l:hover{color:var(--c2)}
 </div></div>
 <!-- By Igor Indicator | Igor Indicator | Igor Indicator | Igor Indicator | Igor Indicator | Igor Indicator | By Igor Indicator -->
 <script>
+var GAMES={
+bf6:{title:'BATTLEFIELD 6',genre:'FPS',img:'img/bf6.png',
+desc:'Новейшая часть культовой серии шутеров от первого лица. Масштабные сражения на разрушаемых картах будущего, техника, дроны и тактическая командная игра. Главная фишка — динамичная смена обстановки прямо во время боя: погода, время суток и инфраструктура меняются под ногами. Для Игоря Индикатора это полигон, где опыт и реакция решают исход раунда.'},
+sw:{title:'STAR WARS: GALACTIC RACER',genre:'ARCADE RACING',img:'img/swracer.png',
+desc:'Аркадный гонщик по мотивам далёкой-далёкой галактики. Гонки на репульсорах через космические трассы, уклонение от астероидов и лазерного огня, прокачка корабля и турниры за место в галактическом рейтинге. Управление отзывчивое, физика прощает ошибки — идеально, чтобы размять реакцию между серьёзными катками.'},
+cp:{title:'CYBERPUNK 2077',genre:'ACTION/RPG',img:'img/cp2077.png',
+desc:'Экшен-RPG в открытом мире Найт-Сити. Киберимпланты, корпоративные интриги, неоновый мегаполис и свобода выбора в каждой миссии. Глубокая система прокачки, атмосферный саундтрек и плотный лор — то, что нужно, чтобы отключить голову после турнирного дня и провалиться в чужой неоновый мир.'},
+red:{title:'REDSEC',genre:'BATTLE ROYALE',img:'img/redsec.png',
+desc:'Королевская битва в киберпанк-сеттинге. 60 игроков, разрушаемая арена под куполом, импланты и гаджеты вместо классической брони. Зона сужается быстро, лут выпадает рандомно — выживают самые хладнокровные и быстрые. Именно здесь Индикатор доказывает, что 39 лет — это не приговор, а преимущество в тайминге и чтении карты.'}
+};
+
 var F={
 about:{t:'about.php',h:'<h2>// ОБО МНЕ</h2><p><span class="k">Имя:</span> Игорь</p><p><span class="k">Фамилия:</span> Башлыков</p><p><span class="k">Ник:</span> Индикатор</p><p><span class="k">Возраст:</span> 39 лет</p><p><span class="k">Город:</span> Москва</p><p>Киберспортсмен, который доказывает: в мире неона и миллисекунд опыт решает. Холодная голова, быстрые руки, чёткий тайминг — всё в одном Индикаторе.</p>'},
 stats:{t:'stats.php',h:'<h2>// СТАТИСТИКА</h2><div class="row"><div class="stat"><b data-n="39">0</b>ЛЕТ</div><div class="stat"><b data-n="100">0</b>% ФОКУС</div><div class="stat"><b data-n="12">0</b>/2 ОНЛАЙН</div></div><div class="meter"><div><span>РЕАКЦИЯ</span><span>100%</span></div><u style="--v:100%"></u></div><div class="meter"><div><span>ТАКТИКА</span><span>99%</span></div><u style="--v:99%"></u></div><div class="meter"><div><span>КОМАНДНАЯ ИГРА</span><span>99%</span></div><u style="--v:99%"></u></div><div class="meter"><div><span>ХЛАДНОКРОВИЕ</span><span>99%</span></div><u style="--v:100%"></u></div>'},
-games:{t:'games.php',h:'<h2>// ИГРЫ</h2><div class="games"><div>BATTLEFIELD 6<small>FPS</small></div><div>Star Wars: Galactic Racer<small>ARCADE RACING</small></div><div>CYBERPUNK 2077<small>ACTION/RPG</small></div><div>REDSEC<small>BATTLE ROYALE</small></div></div>'},
+games:{t:'games.php',h:'<h2>// ИГРЫ</h2><p class="note" style="margin-top:0;margin-bottom:14px">Нажми на ячейку, чтобы открыть карточку игры.</p><div class="games"><div data-game="bf6"><span class="gn">BATTLEFIELD 6</span><small>FPS</small></div><div data-game="sw"><span class="gn">STAR WARS: GALACTIC RACER</span><small>ARCADE RACING</small></div><div data-game="cp"><span class="gn">CYBERPUNK 2077</span><small>ACTION/RPG</small></div><div data-game="red"><span class="gn">REDSEC</span><small>BATTLE ROYALE</small></div></div>'},
 contacts:{t:'contacts.php',h:'<h2>// КОНТАКТЫ</h2><p><span class="k">Локация:</span> Москва, Россия</p><p><span class="k">Сообщество ВКонтакте:</span> <a class="l" href="https://vk.ru/IndicatorGaming">Нажмите здесь</a></p><p><span class="k">Telegram-сообщество:</span> <a class="l" href="https://t.me/IndicatorGaming">Нажмите здесь</a></p><p><span class="k">Discord:</span> <a class="l" href="https://discord.com/users/707502604061769750">Нажмите здесь</a></p><p><span class="k">Почта:</span> <a class="l" href="mailto:indicatorgaming@gmail.com">Нажмите здесь</a></p>'}};
+
 var veil=document.getElementById('veil'),fb=document.getElementById('fbody'),ft=document.getElementById('ftitle');
 function openF(k,keep){var d=F[k];if(!d)return;ft.textContent=d.t;fb.innerHTML=d.h;veil.classList.add('on');
 var fr=document.getElementById('frame');fr.style.animation='none';void fr.offsetWidth;fr.style.animation='';
 fb.querySelectorAll('[data-n]').forEach(function(e){var n=+e.dataset.n,i=0,t=setInterval(function(){i+=Math.ceil(n/30);if(i>=n){i=n;clearInterval(t)}e.textContent=i},35)});
+bindGames();
 if(!keep)location.hash=k}
+function bindGames(){fb.querySelectorAll('[data-game]').forEach(function(c){c.onclick=function(){openGame(c.dataset.game)}});}
+function openGame(id){var g=GAMES[id];if(!g)return;
+fb.innerHTML='<div class="gdetail"><img class="gimg" src="'+g.img+'" alt="'+g.title+'"><h3>'+g.title+'</h3><div class="gmeta">// '+g.genre+'</div><p class="gdesc">'+g.desc+'</p><button class="gback" id="gback">&lt; НАЗАД К ИГРАМ</button></div>';
+var b=document.getElementById('gback');if(b)b.onclick=function(){openF('games',true)};
+var fr=document.getElementById('frame');fr.style.animation='none';void fr.offsetWidth;fr.style.animation='';}
 function closeF(){veil.classList.remove('on');history.replaceState(null,'',location.pathname+location.search)}
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){openF(b.dataset.f)}});
 document.getElementById('close').onclick=closeF;
@@ -124,6 +172,21 @@ veil.onclick=function(e){if(e.target===veil)closeF()};
 document.onkeydown=function(e){if(e.key==='Escape')closeF()};
 function route(){var k=location.hash.slice(1);if(F[k])openF(k,true);else veil.classList.remove('on')}
 window.addEventListener('hashchange',route);route();
+
+/* === AUDIO PLAYER === */
+var bgm=document.getElementById('bgm'),actl=document.getElementById('actl'),
+    abtnPlay=document.getElementById('aplay'),abtnStop=document.getElementById('astop');
+function audioOn(){actl.classList.remove('off');abtnPlay.classList.add('on');abtnStop.classList.remove('on');
+var p=bgm.play();if(p&&p.catch)p.catch(function(){actl.classList.add('off');abtnPlay.classList.remove('on')});}
+function audioOff(){bgm.pause();bgm.currentTime=0;actl.classList.add('off');abtnPlay.classList.remove('on');abtnStop.classList.add('on');setTimeout(function(){abtnStop.classList.remove('on')},400);}
+abtnPlay.onclick=audioOn;
+abtnStop.onclick=audioOff;
+bgm.addEventListener('playing',function(){actl.classList.remove('off');abtnPlay.classList.add('on')});
+bgm.addEventListener('pause',function(){if(bgm.currentTime===0){actl.classList.add('off');abtnPlay.classList.remove('on')}});
+/* autoplay on load (browsers may block — first user gesture falls back) */
+window.addEventListener('DOMContentLoaded',function(){audioOn();});
+document.addEventListener('click',function once(){if(bgm.paused){audioOn()}document.removeEventListener('click',once)},{once:true});
+document.addEventListener('keydown',function once(){if(bgm.paused){audioOn()}document.removeEventListener('keydown',once)},{once:true});
 
 var L=['Игорь Башлыков, 39 лет, Москва','Киберспортсмен. Легенда в процессе загрузки…','Нажми на кнопку, чтобы открыть окно'],li=0,ci=0,del=false,ty=document.getElementById('typed');
 (function tick(){var s=L[li];ty.textContent=s.slice(0,ci);
